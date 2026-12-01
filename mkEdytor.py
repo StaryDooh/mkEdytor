@@ -7,7 +7,7 @@ from PyQt6.QtWidgets import (QApplication, QMainWindow, QTextEdit, QToolBar,
 from PyQt6.QtGui import (QFont, QAction, QFontDatabase, QTextListFormat,
                          QKeySequence, QIcon, QTextDocumentWriter, QPdfWriter,
                          QPageSize, QDesktopServices, QTextCharFormat,
-                         QTextBlockFormat)
+                         QTextBlockFormat, QTextDocumentFragment, QTextCursor)
 from PyQt6.QtCore import (Qt, QUrl, QStandardPaths, QSettings, QTimer,
                           QTranslator, QLibraryInfo, QLocale)
 from PyQt6.QtPrintSupport import QPrinter, QPrintDialog
@@ -134,10 +134,33 @@ def skojarz_mked_dla_uzytkownika():
     ctypes.windll.shell32.SHChangeNotify(SHCNE_ASSOCCHANGED, 0, None, None)
 
 
+# --- POLE TEKSTOWE Z „CZYSTYM” WKLEJANIEM ---
+class PoleTekstowe(QTextEdit):
+    """QTextEdit, który przy wklejaniu z innych programów (przeglądarka, Word…)
+    wstawia sam tekst w bieżącym formatowaniu – bez obcych czcionek, kolorów, tła,
+    tabel i obrazków. Tekst skopiowany w mkEdytorze zachowuje formatowanie."""
+
+    # HTML tworzony przez Qt (mkEdytor) zawiera ten znacznik – przeglądarki i Word go nie dodają
+    ZNACZNIK_QT = '<meta name="qrichtext"'
+
+    def insertFromMimeData(self, zrodlo):
+        if zrodlo.hasHtml() and self.ZNACZNIK_QT in zrodlo.html():
+            super().insertFromMimeData(zrodlo)  # z mkEdytora – z formatowaniem
+            return
+        if zrodlo.hasText():
+            tekst = zrodlo.text()
+        elif zrodlo.hasHtml():
+            tekst = QTextDocumentFragment.fromHtml(zrodlo.html()).toPlainText()
+        else:
+            return  # np. sam obrazek – pomijamy
+        tekst = tekst.replace("\r\n", "\n").replace("\r", "\n")
+        self.insertPlainText(tekst)  # z innego programu – sam tekst w bieżącym formatowaniu
+
+
 class NowoczesnyEdytor(QMainWindow):
 
     # Wersja jako stała klasy
-    WERSJA = "2.0.9.1"
+    WERSJA = "2.0.9.4"
     NAZWA_DOMYSLNA = "Bez nazwy"   # nazwa nowego, niezapisanego dokumentu
     CZCIONKA_DOMYSLNA = "Arial"    # krój i rozmiar tekstu w nowym dokumencie
     ROZMIAR_DOMYSLNY = 18
@@ -156,7 +179,7 @@ class NowoczesnyEdytor(QMainWindow):
         self.aktualny_plik = None      # ścieżka do pliku .mked (lub None)
         self.nazwa_importu = None      # nazwa zaimportowanego pliku .html/.txt (lub None)
 
-        self.edytor = QTextEdit()
+        self.edytor = PoleTekstowe()
         domyslna_czcionka = QFont(self.CZCIONKA_DOMYSLNA, self.ROZMIAR_DOMYSLNY)
         self.edytor.setFont(domyslna_czcionka)
         self.edytor.setStyleSheet("QTextEdit { border: none; }")
@@ -172,8 +195,14 @@ class NowoczesnyEdytor(QMainWindow):
         # Niezapisane zmiany śledzi sam dokument Qt – cofnięcie (Ctrl+Z) do stanu
         # z ostatniego zapisu z powrotem oznacza dokument jako niezmieniony.
         self.edytor.document().modificationChanged.connect(self._aktualizuj_tytul)
+        # Qt uznaje dokument za zmieniony po każdym klawiszu – także gdy tekst wrócił
+        # do poprzedniej postaci (wpisanie i skasowanie). Dlatego porównujemy treść.
+        self.edytor.document().contentsChanged.connect(self._porownaj_z_zapisanym)
         self.edytor.cursorPositionChanged.connect(self.aktualizuj_stan_narzedzi)
         self.edytor.currentCharFormatChanged.connect(self.aktualizuj_stan_narzedzi)
+
+        # Ustawienia startowe (np. margines dokumentu) nie są zmianą treści
+        self._oznacz_jako_zapisany()
 
     # --- Wymuszenie polskich przycisków w oknie dialogowym ---
     def _zapytaj_o_zapis(self):
@@ -202,8 +231,32 @@ class NowoczesnyEdytor(QMainWindow):
 
     def _oznacz_jako_zapisany(self):
         """Bieżący stan dokumentu staje się punktem odniesienia dla „niezapisanych zmian”."""
+        self._zapisany_tekst = self.edytor.toPlainText()
+        self._zapisany_html = self.edytor.toHtml()
         self.edytor.document().setModified(False)
         self._aktualizuj_tytul()
+
+    def _porownaj_z_zapisanym(self):
+        """Jeśli treść (tekst i formatowanie) jest taka sama jak w punkcie odniesienia,
+        dokument nie ma niezapisanych zmian – nawet jeśli coś wpisano i skasowano."""
+        dokument = self.edytor.document()
+        if not dokument.isModified() or not hasattr(self, "_zapisany_html"):
+            return
+        # Najpierw szybkie porównanie samego tekstu, dopiero potem pełne (z formatowaniem)
+        if (self.edytor.toPlainText() == self._zapisany_tekst
+                and self.edytor.toHtml() == self._zapisany_html):
+            dokument.setModified(False)
+
+    def _czy_mozna_porzucic(self):
+        """Pyta o zapis niezapisanych zmian. Zwraca True, jeśli można porzucić
+        bieżący dokument (zapisany, odrzucony albo bez zmian), False przy „Anuluj”
+        lub nieudanym zapisie."""
+        if not self.zmodyfikowany:
+            return True
+        odpowiedz = self._zapytaj_o_zapis()
+        if odpowiedz == "ZAPISZ":
+            return bool(self.zapisz_plik())
+        return odpowiedz == "ODRZUC"
 
     def _aktualizuj_tytul(self, *_):
         if self.aktualny_plik:
@@ -235,18 +288,10 @@ class NowoczesnyEdytor(QMainWindow):
         return os.path.join(self.ostatni_katalog, nazwa)
 
     def closeEvent(self, event):
-        if self.zmodyfikowany:
-            odpowiedz = self._zapytaj_o_zapis()
-            if odpowiedz == "ZAPISZ":
-                self.zapisz_plik()
-                # Jeśli zapis się nie powiódł, nie zamykaj
-                if self.zmodyfikowany:
-                    event.ignore()
-                    return
-            elif odpowiedz == "ANULUJ":
-                event.ignore()
-                return
-        event.accept()
+        if self._czy_mozna_porzucic():
+            event.accept()
+        else:
+            event.ignore()
 
     def stworz_menu(self):
         pasek_menu = self.menuBar()
@@ -502,47 +547,55 @@ class NowoczesnyEdytor(QMainWindow):
             self.edytor.mergeCurrentCharFormat(fmt)
         self.edytor.setFocus()
 
-    def wstaw_liste_punktowana(self):
+    def _przelacz_liste(self, styl):
+        """Przycisk listy (punktowanej lub numerowanej):
+        - akapit poza listą → tworzy listę w tym stylu,
+        - lista w tym samym stylu → zdejmuje listę z zaznaczonych akapitów,
+        - lista w innym stylu → zmienia styl całej listy."""
         kursor = self.edytor.textCursor()
         obecna_lista = kursor.currentList()
-        if obecna_lista:
-            if obecna_lista.format().style() == QTextListFormat.Style.ListDisc:
-                format_bloku = kursor.blockFormat()
-                format_bloku.setObjectIndex(-1)
-                kursor.setBlockFormat(format_bloku)
-            else:
-                nowy_format = obecna_lista.format()
-                nowy_format.setStyle(QTextListFormat.Style.ListDisc)
-                obecna_lista.setFormat(nowy_format)
+
+        if obecna_lista is None:
+            kursor.createList(styl)
+        elif obecna_lista.format().style() == styl:
+            self._zdejmij_liste(kursor, obecna_lista)
         else:
-            kursor.createList(QTextListFormat.Style.ListDisc)
+            nowy_format = obecna_lista.format()
+            nowy_format.setStyle(styl)
+            obecna_lista.setFormat(nowy_format)
         self.edytor.setFocus()
+
+    def _zdejmij_liste(self, kursor, lista):
+        """Usuwa z listy wszystkie zaznaczone akapity (lub akapit z kursorem)."""
+        dokument = self.edytor.document()
+        pierwszy = dokument.findBlock(kursor.selectionStart())
+        ostatni = dokument.findBlock(kursor.selectionEnd())
+
+        kursor.beginEditBlock()  # całość cofa się jednym Ctrl+Z
+        blok = pierwszy
+        while blok.isValid():
+            if blok.textList() == lista:
+                wciecie = blok.blockFormat().indent()
+                lista.remove(blok)
+                # QTextList.remove() dodaje wcięcie listy do akapitu, żeby tekst
+                # nie „przeskoczył” – przywracamy wcięcie sprzed listy (jak w Wordzie).
+                format_bloku = blok.blockFormat()
+                format_bloku.setIndent(wciecie)
+                QTextCursor(blok).setBlockFormat(format_bloku)
+            if blok == ostatni:
+                break
+            blok = blok.next()
+        kursor.endEditBlock()
+
+    def wstaw_liste_punktowana(self):
+        self._przelacz_liste(QTextListFormat.Style.ListDisc)
 
     def wstaw_liste_numerowana(self):
-        kursor = self.edytor.textCursor()
-        obecna_lista = kursor.currentList()
-        if obecna_lista:
-            if obecna_lista.format().style() == QTextListFormat.Style.ListDecimal:
-                format_bloku = kursor.blockFormat()
-                format_bloku.setObjectIndex(-1)
-                kursor.setBlockFormat(format_bloku)
-            else:
-                nowy_format = obecna_lista.format()
-                nowy_format.setStyle(QTextListFormat.Style.ListDecimal)
-                obecna_lista.setFormat(nowy_format)
-        else:
-            kursor.createList(QTextListFormat.Style.ListDecimal)
-        self.edytor.setFocus()
+        self._przelacz_liste(QTextListFormat.Style.ListDecimal)
 
     def nowy_plik(self):
-        if self.zmodyfikowany:
-            odpowiedz = self._zapytaj_o_zapis()
-            if odpowiedz == "ZAPISZ":
-                self.zapisz_plik()
-                if self.zmodyfikowany:
-                    return
-            elif odpowiedz == "ANULUJ":
-                return
+        if not self._czy_mozna_porzucic():
+            return
 
         self.edytor.clear()
         self._przywroc_domyslne_formatowanie()
@@ -574,14 +627,8 @@ class NowoczesnyEdytor(QMainWindow):
         self.aktualizuj_stan_narzedzi()
 
     def otworz_plik(self):
-        if self.zmodyfikowany:
-            odpowiedz = self._zapytaj_o_zapis()
-            if odpowiedz == "ZAPISZ":
-                self.zapisz_plik()
-                if self.zmodyfikowany:
-                    return
-            elif odpowiedz == "ANULUJ":
-                return
+        if not self._czy_mozna_porzucic():
+            return
 
         sciezka, _ = QFileDialog.getOpenFileName(
             self, "Otwórz plik", self.ostatni_katalog,

@@ -1,5 +1,15 @@
 # Changelog (Historia zmian)
 
+## [2.0.9.4]
+
+### Zmieniono
+- Metody `wstaw_liste_punktowana` i `wstaw_liste_numerowana` (różniące się tylko stylem listy) połączono we wspólną `_przelacz_liste(styl)`. Zdejmowanie listy korzysta ze standardowego `QTextList.remove()` i obejmuje wszystkie zaznaczone akapity; całość cofa się jednym Ctrl+Z. Działanie przycisków list się nie zmieniło.
+
+## [2.0.9.3]
+
+### Zmieniono
+- Wklejanie z przeglądarki, Worda i innych programów wstawia sam tekst w bieżącym formatowaniu mkEdytora – bez obcych czcionek, rozmiarów, kolorów, tła, nagłówków, tabel, linków i obrazków. Tekst skopiowany w mkEdytorze (rozpoznawany po znaczniku `qrichtext` w HTML tworzonym przez Qt) zachowuje formatowanie. Dotyczy także przeciągania tekstu myszą do edytora.
+
 ## [2.0.9.2]
 
 ### Poprawiono

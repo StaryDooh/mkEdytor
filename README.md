@@ -18,6 +18,7 @@ Pobierz: [Releases](https://github.com/StaryDooh/mkEdytor/releases/)
     * `.odt` (standard LibreOffice / OpenOffice)
     * `.html` (strona internetowa)
     * `.pdf` (dokument gotowy do wydruku)
+* **Czyste wklejanie:** Tekst wklejony z przeglądarki lub innego programu trafia do dokumentu bez obcego formatowania (czcionek, kolorów, tła, tabel, obrazków) – przyjmuje formatowanie ustawione w mkEdytorze. Tekst kopiowany w obrębie mkEdytora zachowuje swoje formatowanie.
 * **Import starszych plików:** Pliki `.html` i `.txt` (np. zapisane w wersjach 1.x) można otworzyć poleceniem *Plik → Otwórz*. Oryginał nie jest nadpisywany – po zapisaniu powstaje nowy dokument `.mked`.
 * **Integracja z systemem:** mkEdytor jest domyślnym programem dla plików `.mked` – wystarczy dwukrotnie kliknąć dokument, aby go otworzyć. Jeśli pliki `.mked` otwierają się w innym programie, mkEdytor przy starcie zaproponuje naprawę (można to też zrobić w menu *Plik → Otwieraj pliki .mked w mkEdytorze*).
 
@@ -54,7 +55,7 @@ Dokument `.mked` to zwykły plik tekstowy UTF-8 w formacie JSON:
 {
  "format": "mkEdytor",
  "wersja_formatu": 1,
- "program": "mkEdytor 2.0.9.2",
+ "program": "mkEdytor 2.0.9.4",
  "tresc": "<!DOCTYPE HTML ...>"
 }
 ```

@@ -146,7 +146,7 @@ Komputery w pracowni bywają wyłączane z listwy na koniec lekcji.
 - [ ] Rozmiar > 72 pt z wklejonego tekstu pokazywany jako 72.
 - [ ] Brak „Zakończ” w menu Plik i „Zaznacz wszystko” w Edytuj.
 - [ ] Filtr otwierania nie obejmuje `*.htm`, choć kod go obsługuje.
-- [ ] Wklejanie z przeglądarki przenosi cały „śmietnik” formatowania – można uprościć, nadpisując `insertFromMimeData`.
+- [x] Wklejanie z przeglądarki przenosi cały „śmietnik” formatowania – można uprościć, nadpisując `insertFromMimeData`.
 
 ---
 
