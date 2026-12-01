@@ -33,6 +33,8 @@ Program jest udostępniany w formie wygodnego instalatora dla systemu Windows.
 
 **Aktualizacja z wersji 1.x:** wystarczy zainstalować nową wersję na starą. Instalator usuwa skojarzenia mkEdytora z plikami `.txt` i `.html` – będą się one znowu otwierać w programach domyślnych systemu (np. Notatniku i przeglądarce).
 
+**Aktualizacja z wersji 2.0.9.4 lub starszej:** od wersji 2.0.9.5 program instaluje się w folderze `C:\Program Files\mkEdytor` (wcześniej `C:\Program Files (x86)\mkEdytor`). Instalator sam usuwa poprzednią instalację z folderu `(x86)`; dokumenty `.mked` nie są usuwane.
+
 **Dla nauczycieli - instalacja nienadzorowana**
 
 * Instalacja:
@@ -44,7 +46,7 @@ Setup_mkEdytor_vX.X.X.X.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 * Deinstalacja:
 
 ```
-"C:\Program Files (x86)\mkEdytor\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES
+"C:\Program Files\mkEdytor\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES
 ```
 
 ## 📄 Format pliku `.mked`
@@ -55,7 +57,7 @@ Dokument `.mked` to zwykły plik tekstowy UTF-8 w formacie JSON:
 {
  "format": "mkEdytor",
  "wersja_formatu": 1,
- "program": "mkEdytor 2.0.9.4",
+ "program": "mkEdytor 2.0.9.5",
  "tresc": "<!DOCTYPE HTML ...>"
 }
 ```

@@ -1,5 +1,14 @@
 # Changelog (Historia zmian)
 
+## [2.0.9.5]
+
+### Zmieniono
+- Instalator działa w trybie 64-bitowym (`ArchitecturesInstallIn64BitMode=x64compatible`): program trafia do `C:\Program Files\mkEdytor` zamiast `C:\Program Files (x86)\mkEdytor`.
+- Instalacja jest możliwa tylko na 64-bitowym Windows (`ArchitecturesAllowed=x64compatible`) – na 32-bitowym instalator wyświetla komunikat, zamiast instalować program, który by się nie uruchomił.
+- Przy aktualizacji instalator automatycznie (po cichu) odinstalowuje poprzednią wersję z `Program Files (x86)`, żeby w systemie nie zostały dwie kopie programu ani dwa wpisy na liście zainstalowanych aplikacji. Dokumenty `.mked` nie są usuwane.
+- Wpisy rejestracji w Ustawieniach Windows („Aplikacje domyślne”) zapisywane są przez `HKA` zamiast `HKLM64` z warunkiem `IsWin64` (w trybie 64-bitowym to ten sam widok rejestru).
+- Kompilacja instalatora wymaga Inno Setup 6.3 lub nowszego.
+
 ## [2.0.9.4]
 
 ### Zmieniono

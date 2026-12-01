@@ -153,7 +153,7 @@ Komputery w pracowni bywają wyłączane z listwy na koniec lekcji.
 ## 🔵 Nadmiarowy kod i jakość
 
 - [x] Blok „zapytaj → zapisz → sprawdź” powtórzony 3 razy (`closeEvent`, `nowy_plik`, `otworz_plik`) – wydzielić do `_czy_mozna_porzucic() -> bool`.
-- [ ] `wstaw_liste_punktowana` i `wstaw_liste_numerowana` są identyczne poza stylem – jedna metoda `_przelacz_liste(styl)`; do zdejmowania listy standardowe `lista.remove(blok)` zamiast `setObjectIndex(-1)`.
+- [x] `wstaw_liste_punktowana` i `wstaw_liste_numerowana` są identyczne poza stylem – jedna metoda `_przelacz_liste(styl)`; do zdejmowania listy standardowe `lista.remove(blok)` zamiast `setObjectIndex(-1)`.
 - [ ] Cofnij/ponów/wytnij/kopiuj/wklej mają osobne `QAction` w menu i na pasku – jedna akcja w obu miejscach (od razu ze skrótem i podpowiedzią); wyłączać je sygnałami `undoAvailable` / `copyAvailable`.
 - [ ] `self.resize(1000, 700)` nic nie daje przy `showMaximized()`.
 - [ ] `except Exception` w `sciezka_zasobu` → `except AttributeError`.
@@ -164,7 +164,7 @@ Komputery w pracowni bywają wyłączane z listwy na koniec lekcji.
 
 - [x] **`.iss`, linie 48 i 51:** `mkEdytor.exe` kopiowany dwa razy (wzorzec `dist\mkEdytor\*` już go obejmuje) – usunąć linię 48.
 - [x] **`Flags: checkablealone`** dotyczy zadań z podzadaniami – tu nic nie robi; usunąć lub zamienić na `unchecked`.
-- [ ] **Architektura:** dodać `ArchitecturesInstallIn64BitMode=x64compatible` i `ArchitecturesAllowed=x64compatible`. Bez tego 64-bitowy program trafi do `Program Files (x86)`, a na 32-bitowym Windows instalacja się uda, ale program nie uruchomi.
+- [x] **Architektura:** dodać `ArchitecturesInstallIn64BitMode=x64compatible` i `ArchitecturesAllowed=x64compatible`. Bez tego 64-bitowy program trafi do `Program Files (x86)`, a na 32-bitowym Windows instalacja się uda, ale program nie uruchomi.
 - [ ] **Licencja w instalatorze:** Inno Setup poprawnie czyta polskie znaki w `.txt` tylko przy UTF-8 **z BOM** (lub ANSI) – sprawdzić ekran licencji.
 - [x] **Komentarz „BARDZO WAŻNE: Wygeneruj swój własny AppId”** – pozostałość szablonu; usunąć, żeby nikt nie zmienił GUID (zepsułoby aktualizacje).
 - [ ] **`.bat`:** dodać `@echo off`, `cd /d "%~dp0"` i przerwanie przy błędzie PyInstallera (`if errorlevel 1 ...`).

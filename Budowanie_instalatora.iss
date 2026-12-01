@@ -45,8 +45,15 @@ AppName=mkEdytor
 AppVersion={#MyAppVersion}
 AppPublisher=Krzysztof Markowski
 
+; Program jest 64-bitowy (PyInstaller + 64-bitowy Python): instalacja tylko na 64-bitowym
+; Windows, do folderu „Program Files” (nie „Program Files (x86)”). Wymaga Inno Setup 6.3+.
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+
 ; Domyślny folder instalacji (Program Files)
 DefaultDirName={autopf}\mkEdytor
+; Zawsze instaluj w Program Files – nie używaj folderu poprzedniej (32-bitowej) instalacji
+UsePreviousAppDir=no
 DefaultGroupName=mkEdytor
 PrivilegesRequired=admin
 
@@ -106,15 +113,49 @@ Root: HKA; Subkey: "Software\Classes\Applications\mkEdytor.exe"; ValueType: stri
 Root: HKA; Subkey: "Software\Classes\Applications\mkEdytor.exe\SupportedTypes"; ValueType: string; ValueName: ".mked"; ValueData: ""
 Root: HKA; Subkey: "Software\Classes\Applications\mkEdytor.exe\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\mkEdytor.exe"" ""%1"""
 
-; Program na liście „Aplikacje domyślne” w Ustawieniach Windows (64-bitowy widok rejestru)
-Root: HKLM64; Subkey: "Software\mkEdytor\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "mkEdytor"; Flags: uninsdeletekey; Check: IsWin64
-Root: HKLM64; Subkey: "Software\mkEdytor\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Prosty edytor tekstu dla dzieci"; Check: IsWin64
-Root: HKLM64; Subkey: "Software\mkEdytor\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mked"; ValueData: "mkEdytor.dokument"; Check: IsWin64
-Root: HKLM64; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "mkEdytor"; ValueData: "Software\mkEdytor\Capabilities"; Flags: uninsdeletevalue; Check: IsWin64
+; Program na liście „Aplikacje domyślne” w Ustawieniach Windows
+; (w trybie 64-bitowym HKA zapisuje do 64-bitowego widoku rejestru)
+Root: HKA; Subkey: "Software\mkEdytor\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "mkEdytor"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\mkEdytor\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Prosty edytor tekstu dla dzieci"
+Root: HKA; Subkey: "Software\mkEdytor\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mked"; ValueData: "mkEdytor.dokument"
+Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "mkEdytor"; ValueData: "Software\mkEdytor\Capabilities"; Flags: uninsdeletevalue
 
 [Code]
 const
   KLUCZ_WYBORU = 'Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.mked';
+  { Wpis deinstalacji wersji do 2.0.9.4, instalowanych w trybie 32-bitowym (Program Files (x86)) }
+  KLUCZ_DEINSTALACJI = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{6DCABD0D-3D80-4A72-8AAE-CB3B0F2A0189}_is1';
+
+{ Przed instalacją wersji 64-bitowej usuwamy starą instalację 32-bitową – inaczej w systemie
+  zostałyby dwie kopie programu i dwa wpisy na liście „Zainstalowane aplikacje”.
+  Pliki .mked użytkowników nie są usuwane (leżą poza folderem programu). }
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Deinstalator: String;
+  Kod, Proba: Integer;
+begin
+  Result := '';
+  if RegQueryStringValue(HKLM32, KLUCZ_DEINSTALACJI, 'UninstallString', Deinstalator) then
+  begin
+    Deinstalator := RemoveQuotes(Deinstalator);
+    if FileExists(Deinstalator) then
+    begin
+      Exec(Deinstalator, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '', SW_HIDE,
+           ewWaitUntilTerminated, Kod);
+      { Deinstalator Inno Setup uruchamia swoją kopię i kończy się od razu,
+        dlatego czekamy (maks. 30 s), aż wpis deinstalacji zniknie. }
+      Proba := 0;
+      while RegKeyExists(HKLM32, KLUCZ_DEINSTALACJI) and (Proba < 60) do
+      begin
+        Sleep(500);
+        Proba := Proba + 1;
+      end;
+    end;
+    if RegKeyExists(HKLM32, KLUCZ_DEINSTALACJI) then
+      Result := 'Nie udało się usunąć poprzedniej wersji mkEdytora (Program Files (x86)). ' +
+                'Odinstaluj ją ręcznie i uruchom instalator ponownie.';
+  end;
+end;
 
 { Sprzątanie po wersjach 1.x, które kojarzyły mkEdytor z plikami .txt i .html }
 procedure UsunSkojarzeniaZWersji1;

@@ -160,7 +160,7 @@ class PoleTekstowe(QTextEdit):
 class NowoczesnyEdytor(QMainWindow):
 
     # Wersja jako stała klasy
-    WERSJA = "2.0.9.4"
+    WERSJA = "2.0.9.5"
     NAZWA_DOMYSLNA = "Bez nazwy"   # nazwa nowego, niezapisanego dokumentu
     CZCIONKA_DOMYSLNA = "Arial"    # krój i rozmiar tekstu w nowym dokumencie
     ROZMIAR_DOMYSLNY = 18
