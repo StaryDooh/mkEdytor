@@ -1,5 +1,15 @@
 # Changelog (Historia zmian)
 
+## [2.0.9.6]
+
+### Zmieniono
+- Przyciski paska narzędzi Cofnij, Ponów, Wytnij, Kopiuj, Wklej, Kolor tekstu, Pogrubienie, Pochylenie i Podkreślenie mają ikony PNG zamiast znaków Unicode i emoji (`↩ ↪ ✂️ 📄 📋 🎨 𝐁 𝐼 U̲`), które na starszych komputerach mogły wyświetlać się jako „kwadraciki”. Gdyby pliku ikony zabrakło, przycisk pokazuje zwykły tekst („Cofnij”, „B” itd.).
+- `Budowanie_EXE.bat` dołącza nowe ikony do programu (`--add-data`).
+- **Nowa licencja:** program jest udostępniany na licencji GNU GPL v3 lub (według wyboru) późniejszej zamiast dotychczasowej EULA. Dotychczasowa EULA (m.in. zakaz modyfikacji i dekompilacji) była niezgodna z licencją GPL v3 biblioteki PyQt6. Dodatkowe warunki z punktu 7 GPL: zachowanie informacji o autorze i oznaczanie zmienionych wersji. Wyłączenie odpowiedzialności obowiązuje w zakresie dopuszczalnym przez prawo.
+- Do programu dołączane są pełne teksty licencji (GPL v3, LGPL v3, licencja Pythona) oraz wykaz bibliotek innych autorów – folder `licencje`.
+- Plik `Licencja.txt` jest zapisany w UTF-8 z BOM, dzięki czemu Inno Setup poprawnie wyświetla polskie znaki na ekranie licencji.
+- Na początku `mkEdytor.py` dodano informację o prawach autorskich i licencji.
+
 ## [2.0.9.5]
 
 ### Zmieniono

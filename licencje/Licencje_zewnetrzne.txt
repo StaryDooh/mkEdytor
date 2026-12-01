@@ -1,0 +1,31 @@
+﻿SKŁADNIKI INNYCH AUTORÓW UŻYTE W PROGRAMIE mkEdytor
+
+Program mkEdytor korzysta z poniższych bibliotek. Każda z nich jest
+udostępniana na własnej licencji.
+
+
+1. PyQt6
+   Prawa autorskie: Riverbank Computing Limited.
+   Licencja: GNU General Public License, wersja 3 (GPL v3)
+     – pełny tekst: plik GPL-3.0.txt.
+   Kod źródłowy: https://pypi.org/project/PyQt6/
+                 https://www.riverbankcomputing.com/software/pyqt/
+
+2. Qt 6
+   Prawa autorskie: The Qt Company Ltd. i inni autorzy.
+   Licencja: GNU Lesser General Public License, wersja 3 (LGPL v3)
+     – pełny tekst: plik LGPL-3.0.txt (oraz GPL-3.0.txt).
+   Kod źródłowy: https://download.qt.io/official_releases/qt/
+                 https://code.qt.io/
+   Biblioteki Qt znajdują się w folderze programu jako osobne pliki
+   (folder _internal\PyQt6\Qt6) i można je zastąpić zgodną wersją.
+
+3. Python
+   Prawa autorskie: Python Software Foundation.
+   Licencja: Python Software Foundation License – pełny tekst: plik
+   Python-LICENSE.txt.
+
+4. PyInstaller (program uruchamiający dołączony do mkEdytor.exe)
+   Licencja: GNU GPL v2 lub nowsza z wyjątkiem, który pozwala
+   rozpowszechniać programy zbudowane za pomocą PyInstallera na dowolnej
+   licencji. https://pyinstaller.org/en/stable/license.html

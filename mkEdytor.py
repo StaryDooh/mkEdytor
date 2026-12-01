@@ -160,7 +160,7 @@ class PoleTekstowe(QTextEdit):
 class NowoczesnyEdytor(QMainWindow):
 
     # Wersja jako stała klasy
-    WERSJA = "2.0.9.5"
+    WERSJA = "2.0.9.6"
     NAZWA_DOMYSLNA = "Bez nazwy"   # nazwa nowego, niezapisanego dokumentu
     CZCIONKA_DOMYSLNA = "Arial"    # krój i rozmiar tekstu w nowym dokumencie
     ROZMIAR_DOMYSLNY = 18
@@ -397,30 +397,25 @@ class NowoczesnyEdytor(QMainWindow):
         pasek.setStyleSheet("QToolBar { spacing: 5px; padding: 5px; } QToolButton { font-size: 18px; padding: 4px; }")
         self.addToolBar(pasek)
 
-        akcja_cofnij_tb = QAction("↩", self)
-        akcja_cofnij_tb.setToolTip("Cofnij (Ctrl+Z)")
+        akcja_cofnij_tb = self._akcja_z_ikona("cofnij.png", "Cofnij", "Cofnij (Ctrl+Z)")
         akcja_cofnij_tb.triggered.connect(self.edytor.undo)
         pasek.addAction(akcja_cofnij_tb)
 
-        akcja_ponow_tb = QAction("↪", self)
-        akcja_ponow_tb.setToolTip("Ponów (Ctrl+Y)")
+        akcja_ponow_tb = self._akcja_z_ikona("ponow.png", "Ponów", "Ponów (Ctrl+Y)")
         akcja_ponow_tb.triggered.connect(self.edytor.redo)
         pasek.addAction(akcja_ponow_tb)
 
         pasek.addSeparator()
 
-        akcja_wytnij = QAction("✂️", self)
-        akcja_wytnij.setToolTip("Wytnij (Ctrl+X)")
+        akcja_wytnij = self._akcja_z_ikona("wytnij.png", "Wytnij", "Wytnij (Ctrl+X)")
         akcja_wytnij.triggered.connect(self.edytor.cut)
         pasek.addAction(akcja_wytnij)
 
-        akcja_kopiuj = QAction("📄", self)
-        akcja_kopiuj.setToolTip("Kopiuj (Ctrl+C)")
+        akcja_kopiuj = self._akcja_z_ikona("kopiuj.png", "Kopiuj", "Kopiuj (Ctrl+C)")
         akcja_kopiuj.triggered.connect(self.edytor.copy)
         pasek.addAction(akcja_kopiuj)
 
-        akcja_wklej = QAction("📋", self)
-        akcja_wklej.setToolTip("Wklej (Ctrl+V)")
+        akcja_wklej = self._akcja_z_ikona("wklej.png", "Wklej", "Wklej (Ctrl+V)")
         akcja_wklej.triggered.connect(self.edytor.paste)
         pasek.addAction(akcja_wklej)
 
@@ -438,30 +433,26 @@ class NowoczesnyEdytor(QMainWindow):
         self.rozmiar_czcionki.valueChanged.connect(self.zmien_rozmiar)
         pasek.addWidget(self.rozmiar_czcionki)
 
-        akcja_kolor = QAction("🎨", self)
-        akcja_kolor.setToolTip("Zmień kolor tekstu")
+        akcja_kolor = self._akcja_z_ikona("kolor_tekstu.png", "Kolor", "Zmień kolor tekstu")
         akcja_kolor.triggered.connect(self.wybierz_kolor)
         pasek.addAction(akcja_kolor)
 
         pasek.addSeparator()
 
-        self.akcja_pogrubienie = QAction("𝐁", self)
-        self.akcja_pogrubienie.setToolTip("Pogrubienie (Ctrl+B)")
+        self.akcja_pogrubienie = self._akcja_z_ikona("pogrubienie.png", "B", "Pogrubienie (Ctrl+B)")
         self.akcja_pogrubienie.setShortcut(QKeySequence("Ctrl+B"))
         self.akcja_pogrubienie.setCheckable(True)
         self.akcja_pogrubienie.triggered.connect(
             lambda ch: self.edytor.setFontWeight(QFont.Weight.Bold if ch else QFont.Weight.Normal))
         pasek.addAction(self.akcja_pogrubienie)
 
-        self.akcja_pochylenie = QAction("𝐼", self)
-        self.akcja_pochylenie.setToolTip("Pochylenie (Ctrl+I)")
+        self.akcja_pochylenie = self._akcja_z_ikona("pochylenie.png", "I", "Pochylenie (Ctrl+I)")
         self.akcja_pochylenie.setShortcut(QKeySequence("Ctrl+I"))
         self.akcja_pochylenie.setCheckable(True)
         self.akcja_pochylenie.triggered.connect(self.edytor.setFontItalic)
         pasek.addAction(self.akcja_pochylenie)
 
-        self.akcja_podkreslenie = QAction("U̲", self)
-        self.akcja_podkreslenie.setToolTip("Podkreślenie (Ctrl+U)")
+        self.akcja_podkreslenie = self._akcja_z_ikona("podkreslenie.png", "U", "Podkreślenie (Ctrl+U)")
         self.akcja_podkreslenie.setShortcut(QKeySequence("Ctrl+U"))
         self.akcja_podkreslenie.setCheckable(True)
         self.akcja_podkreslenie.triggered.connect(self.edytor.setFontUnderline)
@@ -496,6 +487,8 @@ class NowoczesnyEdytor(QMainWindow):
         pasek.addAction(akcja_numerowana)
 
     def _akcja_z_ikona(self, nazwa_pliku, tekst_fallback, tooltip):
+        """Przycisk paska narzędzi z ikoną PNG. Gdyby pliku ikony zabrakło,
+        przycisk pokazuje zwykły tekst (bez znaków Unicode, które mogą się nie wyświetlić)."""
         sciezka = sciezka_zasobu(nazwa_pliku)
         if os.path.exists(sciezka):
             akcja = QAction(QIcon(sciezka), "", self)

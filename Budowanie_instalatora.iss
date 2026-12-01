@@ -90,6 +90,8 @@ Source: "dist\mkEdytor\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 
 ; Dodatkowe pliki leżące obok skryptu .iss
 Source: "Licencja.txt"; DestDir: "{app}"; Flags: ignoreversion
+; Licencje bibliotek innych autorów (Qt, PySide6, Python) – wymagane przez LGPL v3
+Source: "licencje\*"; DestDir: "{app}\licencje"; Flags: ignoreversion
 Source: "ikona.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]

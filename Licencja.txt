@@ -1,34 +1,58 @@
-UMOWA LICENCYJNA UŻYTKOWNIKA KOŃCOWEGO (EULA) DLA PROGRAMU mkEdytor
+﻿LICENCJA PROGRAMU mkEdytor
 
 Prawa autorskie (c) 2026 Krzysztof Markowski
-Wszelkie prawa zastrzeżone.
 
-Prosimy o uważne zapoznanie się z poniższymi warunkami przed zainstalowaniem lub użyciem programu mkEdytor. Instalacja i korzystanie z oprogramowania oznacza akceptację niniejszych warunków.
+mkEdytor jest wolnym oprogramowaniem: możesz go rozpowszechniać i/lub
+modyfikować zgodnie z warunkami Powszechnej Licencji Publicznej GNU
+(GNU General Public License), opublikowanej przez Free Software Foundation,
+w wersji 3 tej licencji lub (według twojego wyboru) dowolnej późniejszej
+wersji.
 
-1. POSTANOWIENIA OGÓLNE
-Niniejsza umowa jest prawnie wiążącym porozumieniem między Tobą (użytkownikiem końcowym) a autorem programu, Krzysztofem Markowskim. Program mkEdytor jest chroniony prawem autorskim.
+mkEdytor jest rozpowszechniany w nadziei, że będzie użyteczny, ale BEZ
+JAKIEJKOLWIEK GWARANCJI, nawet domyślnej gwarancji PRZYDATNOŚCI HANDLOWEJ
+albo PRZYDATNOŚCI DO OKREŚLONYCH ZASTOSOWAŃ. Szczegóły w Powszechnej
+Licencji Publicznej GNU.
 
-2. UDZIELENIE LICENCJI I DOZWOLONY UŻYTEK
-Program mkEdytor jest oprogramowaniem darmowym (Freeware) przeznaczonym WYŁĄCZNIE do użytku edukacyjnego i niekomercyjnego. 
-Autor udziela bezpłatnego prawa do instalowania i korzystania z programu dzieciom, uczniom, rodzicom oraz placówkom edukacyjnym (np. szkołom) w celu nauki pisania i formatowania tekstu w prostym środowisku.
+Kopia Powszechnej Licencji Publicznej GNU znajduje się w pliku
+licencje\GPL-3.0.txt w folderze programu. Jest też dostępna na stronie
+https://www.gnu.org/licenses/gpl-3.0.html
+Wiążący jest oryginalny, angielski tekst licencji.
 
-3. OGRANICZENIA I ZAKAZ UŻYTKU KOMERCYJNEGO
-Surowo zabrania się wykorzystywania programu mkEdytor w jakichkolwiek celach komercyjnych, zarobkowych lub biznesowych w ramach działalności gospodarczej.
-Ponadto zabrania się:
-a) Sprzedaży, wynajmu lub dzierżawy programu.
-b) Modyfikowania kodu źródłowego, dekompilacji (tzw. reverse engineering) lub tworzenia programów pochodnych na bazie mkEdytora.
-c) Usuwania informacji o prawach autorskich z programu.
+Kod źródłowy programu: https://github.com/StaryDooh/mkEdytor
 
-4. DYSTRYBUCJA
-Program może być swobodnie kopiowany i rozpowszechniany (np. przekazywany innym uczniom, umieszczany na szkolnych dyskach sieciowych lub pendrive'ach) wyłącznie za darmo i w swojej oryginalnej, niezmienionej formie (w postaci oryginalnego instalatora).
 
-5. WYŁĄCZENIE ODPOWIEDZIALNOŚCI
-Oprogramowanie jest dostarczane w stanie "takim, w jakim jest" (ang. "as is"), bez jakichkolwiek gwarancji, wyraźnych lub dorozumianych. Autor (Krzysztof Markowski) nie ponosi odpowiedzialności za jakiekolwiek bezpośrednie lub pośrednie szkody, utratę danych czy problemy techniczne wynikające z pobrania, instalacji lub użytkowania programu. Użytkownik korzysta z programu na własne ryzyko.
+OMÓWIENIE NAJWAŻNIEJSZYCH ZASAD (nie zastępuje tekstu licencji)
 
-6. ZAKOŃCZENIE LICENCJI
-Złamanie któregokolwiek z powyższych punktów skutkuje natychmiastowym i automatycznym wygaśnięciem niniejszej licencji, co wiąże się z obowiązkiem trwałego usunięcia programu ze wszystkich nośników i urządzeń.
+1. Program jest bezpłatny. Każdy może go instalować i używać w dowolnym
+   celu – w szkole, w domu, na zajęciach. Do samego używania programu nie
+   trzeba akceptować licencji.
+
+2. Program można kopiować i przekazywać innym (np. uczniom, nauczycielom,
+   szkołom), także w zmienionej postaci – zawsze na tej samej licencji
+   (GNU GPL) i razem z dostępem do kodu źródłowego.
+
+3. Brak gwarancji i odpowiedzialności: program jest dostarczany „w stanie,
+   w jakim jest”. W zakresie dopuszczalnym przez obowiązujące prawo autor
+   nie ponosi odpowiedzialności za szkody wynikające z używania programu,
+   w tym za utratę danych (punkty 15 i 16 licencji GNU GPL). Wyłączenie to
+   nie obejmuje odpowiedzialności, której prawo nie pozwala wyłączyć.
+
+
+DODATKOWE WARUNKI (zgodnie z punktem 7 b) i c) licencji GNU GPL)
+
+a) Przy rozpowszechnianiu programu lub jego zmienionych wersji należy
+   zachować informację o autorze: „Krzysztof Markowski”.
+
+b) Zmienione wersje programu muszą być wyraźnie oznaczone jako zmienione
+   i nie mogą być przedstawiane jako oryginalny mkEdytor.
+
+
+SKŁADNIKI INNYCH AUTORÓW
+
+Program zawiera biblioteki innych autorów (PyQt6, Qt, Python), udostępniane
+na ich własnych licencjach. Szczegóły w pliku licencje\Licencje_zewnetrzne.txt.
 
 --------------------------------------------------
-Dziękuję za korzystanie z mkEdytora! 
+Dziękuję za korzystanie z mkEdytora!
 Życzę miłej i owocnej nauki pisania.
 Autor: Krzysztof Markowski

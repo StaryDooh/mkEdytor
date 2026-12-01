@@ -123,7 +123,7 @@ Po zbudowaniu sprawdzić, czy w `_internal\PyQt6\Qt6\translations` jest `qtbase_
 ### [x] 15. Brak skrótów Ctrl+B / Ctrl+I / Ctrl+U
 `QTextEdit` sam ich nie obsługuje. W programie do nauki edytora to spory brak – dzieci spotkają te skróty w Wordzie i Writerze. Dopisać skróty także w podpowiedziach przycisków.
 
-### [ ] 16. Ikony z Unicode mogą się nie wyświetlić
+### [x] 16. Ikony z Unicode mogą się nie wyświetlić
 `𝐁` (U+1D401) i `𝐼` (U+1D43C) to znaki matematyczne spoza podstawowego zakresu; emoji ✂️📄📋🎨 zależą od czcionki Segoe UI Emoji. Na starszych komputerach może być „kwadracik”. Zastąpić ikonami PNG (jak wyrównanie i listy). 📄 jako „Kopiuj” jest mylące.
 
 ### [ ] 17. Lista czcionek ma kilkaset pozycji
@@ -165,7 +165,7 @@ Komputery w pracowni bywają wyłączane z listwy na koniec lekcji.
 - [x] **`.iss`, linie 48 i 51:** `mkEdytor.exe` kopiowany dwa razy (wzorzec `dist\mkEdytor\*` już go obejmuje) – usunąć linię 48.
 - [x] **`Flags: checkablealone`** dotyczy zadań z podzadaniami – tu nic nie robi; usunąć lub zamienić na `unchecked`.
 - [x] **Architektura:** dodać `ArchitecturesInstallIn64BitMode=x64compatible` i `ArchitecturesAllowed=x64compatible`. Bez tego 64-bitowy program trafi do `Program Files (x86)`, a na 32-bitowym Windows instalacja się uda, ale program nie uruchomi.
-- [ ] **Licencja w instalatorze:** Inno Setup poprawnie czyta polskie znaki w `.txt` tylko przy UTF-8 **z BOM** (lub ANSI) – sprawdzić ekran licencji.
+- [x] **Licencja w instalatorze:** Inno Setup poprawnie czyta polskie znaki w `.txt` tylko przy UTF-8 **z BOM** (lub ANSI) – sprawdzić ekran licencji.
 - [x] **Komentarz „BARDZO WAŻNE: Wygeneruj swój własny AppId”** – pozostałość szablonu; usunąć, żeby nikt nie zmienił GUID (zepsułoby aktualizacje).
 - [ ] **`.bat`:** dodać `@echo off`, `cd /d "%~dp0"` i przerwanie przy błędzie PyInstallera (`if errorlevel 1 ...`).
 - [ ] Niepodpisany `.exe` z PyInstallera często wywołuje alarmy antywirusów i SmartScreen – opisać w README dla nauczycieli.
@@ -174,10 +174,12 @@ Komputery w pracowni bywają wyłączane z listwy na koniec lekcji.
 
 ## ⚖️ Licencja (do konsultacji z prawnikiem)
 
-- [ ] **PyQt6 jest na licencji GPL v3** (lub komercyjnej). Program z nim rozpowszechniany musi mieć licencję zgodną z GPL – zakaz modyfikacji i tworzenia programów pochodnych jest z tym sprzeczny. Opcje: wydać mkEdytor na GPL v3 albo przejść na **PySide6** (LGPL, API niemal identyczne). Nawet wtedy biblioteki Qt (LGPL) wymagają dołączenia ich licencji i nie pozwalają zakazać inżynierii wstecznej w zakresie potrzebnym do ich podmiany.
-- [ ] Prawo autorskie (art. 75 ust. 2 pkt 3 w zw. z art. 76) dopuszcza dekompilację w celu interoperacyjności – umowa nie może tego wyłączyć.
-- [ ] Art. 473 § 2 KC unieważnia wyłączenie odpowiedzialności za szkodę wyrządzoną umyślnie – sformułowanie „jakiekolwiek szkody” jest za szerokie.
-- [ ] Dzieci nie mogą skutecznie zawrzeć umowy – w praktyce licencję akceptuje szkoła lub rodzic; warto to napisać wprost.
+- [x] **PyQt6 jest na licencji GPL v3** (lub komercyjnej). Program z nim rozpowszechniany musi mieć licencję zgodną z GPL – zakaz modyfikacji i tworzenia programów pochodnych jest z tym sprzeczny. Opcje: wydać mkEdytor na GPL v3 albo przejść na **PySide6** (LGPL, API niemal identyczne). Nawet wtedy biblioteki Qt (LGPL) wymagają dołączenia ich licencji i nie pozwalają zakazać inżynierii wstecznej w zakresie potrzebnym do ich podmiany.
+- [x] Prawo autorskie (art. 75 ust. 2 pkt 3 w zw. z art. 76) dopuszcza dekompilację w celu interoperacyjności – umowa nie może tego wyłączyć.
+- [x] Art. 473 § 2 KC unieważnia wyłączenie odpowiedzialności za szkodę wyrządzoną umyślnie – sformułowanie „jakiekolwiek szkody” jest za szerokie.
+- [x] Dzieci nie mogą skutecznie zawrzeć umowy – w praktyce licencję akceptuje szkoła lub rodzic; warto to napisać wprost.
+
+**Rozwiązanie (2.0.9.6):** program pozostaje przy PyQt6 i jest udostępniany na licencji GNU GPL v3 lub późniejszej. Zakazu użycia komercyjnego nie da się dodać do GPL – przyjęte świadomie. Modyfikacja i dekompilacja są dozwolone, wyłączenie odpowiedzialności obowiązuje w zakresie dopuszczalnym przez prawo (pkt 15–16 GPL), a do samego używania programu nie trzeba akceptować licencji (pkt 9 GPL), więc kwestia umowy z dzieckiem odpada.
 
 ---
 
@@ -189,4 +191,4 @@ Komputery w pracowni bywają wyłączane z listwy na koniec lekcji.
 4. [x] Polskie tłumaczenia Qt (pkt 14)
 5. [x] Skrót Ctrl+Shift+S (pkt 6)
 6. [x] Jeden numer wersji (pkt 5)
-7. [ ] Decyzja licencyjna: PyQt6 na GPL albo PySide6
+7. [x] Decyzja licencyjna: PyQt6 + GNU GPL v3 (wersja 2.0.9.6)

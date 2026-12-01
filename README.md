@@ -57,7 +57,7 @@ Dokument `.mked` to zwykły plik tekstowy UTF-8 w formacie JSON:
 {
  "format": "mkEdytor",
  "wersja_formatu": 1,
- "program": "mkEdytor 2.0.9.5",
+ "program": "mkEdytor 2.0.9.6",
  "tresc": "<!DOCTYPE HTML ...>"
 }
 ```
@@ -69,11 +69,19 @@ Pole `tresc` zawiera dokument w postaci HTML (Qt Rich Text). Pole `wersja_format
 * **System operacyjny:** Windows 10 lub Windows 11 (64-bit).
 * **Miejsce na dysku:** ok. 50 MB.
 
-## 📜 Licencja i warunki użytkowania
+## 📜 Licencja
 
-Program **mkEdytor** jest udostępniany jako oprogramowanie darmowe (**Freeware**) wyłącznie do użytku edukacyjnego i niekomercyjnego.
+Program **mkEdytor** jest **darmowym, wolnym oprogramowaniem** udostępnianym razem z kodem źródłowym na licencji **[GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html)** lub (według wyboru) późniejszej.
 
-**Ważne:** Przed instalacją i rozpoczęciem korzystania z oprogramowania, każdy użytkownik ma obowiązek zapoznać się z pełną treścią dokumentu **LICENSE** (EULA) dołączonego do programu i dostępnego w tym repozytorium. Instalacja programu oznacza akceptację wszystkich warunków licencyjnych.
+* ✅ Możesz bezpłatnie instalować i używać programu – w szkole, w domu, na zajęciach.
+* ✅ Możesz kopiować i przekazywać program innym oraz zmieniać jego kod.
+* 🔁 Program i jego przeróbki można rozpowszechniać tylko na tej samej licencji (GNU GPL), razem z dostępem do kodu źródłowego i z zachowaniem informacji o autorze. Zmienione wersje muszą być oznaczone jako zmienione.
+
+Program jest dostarczany „w stanie, w jakim jest”, bez jakiejkolwiek gwarancji; w zakresie dopuszczalnym przez prawo autor nie ponosi odpowiedzialności za szkody wynikające z jego używania. Szczegóły: plik **[Licencja.txt](Licencja.txt)** i pełny tekst licencji w folderze **[licencje](licencje)**.
+
+Program korzysta z bibliotek **PyQt6** (GPL v3), **Qt** (LGPL v3) i **Pythona** (licencja PSF) – ich licencje są dołączone w folderze `licencje`.
+
+> Wersje do 2.0.9.5 były rozpowszechniane na wcześniejszej licencji (EULA). Od wersji 2.0.9.6 obowiązuje GNU GPL v3.
 
 
 ## 👤 Autor
